@@ -147,39 +147,50 @@
   drop.addEventListener('dragleave', () => { delete drop.dataset.over; });
   drop.addEventListener('drop', (e) => { e.preventDefault(); delete drop.dataset.over; setFile(e.dataTransfer?.files?.[0] || null); });
 
-  form.addEventListener('submit', (e) => {
+  const ERR_NETWORK = 'We couldn’t send your request just now. Check your connection and try again in a minute.';
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
-    const stop = (msg) => { e.preventDefault(); setError(msg); };
-    if (!file || !fileInput.files.length) return stop('Upload your art in step 01 first.');
-    if (!name) return stop('Add your name so we know who the order is for.');
-    if (!/^\S+@\S+\.\S+$/.test(email)) return stop('Add an email so we can send your order updates.');
-    if (!form.elements.Agreement.checked) return stop('Please agree to the Custom order agreement.');
+    if (!file) return setError('Upload your art in step 01 first.');
+    if (!name) return setError('Add your name so we know who the order is for.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Add an email so we can send your order updates.');
+    if (!form.elements.Agreement.checked) return setError('Please agree to the Custom order agreement.');
+    if (!cfg.formId || !window.Forminit) return setError('Custom orders aren’t open yet. Check back soon.');
 
     const q = quote();
     const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     const id = 'R-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => abc[b % abc.length]).join('');
-    form.elements.Request.value = id;
-    form.elements['Pre-mask'].value = q.premask ? `Yes — ${money(q.premaskTotal)} (${money(q.each)} each)` : 'No';
-    form.elements['Order total'].value = `${money(q.total)} + shipping & tax`;
-    form.elements._subject.value = `New custom request ${id} — ${name} — ${money(q.total)}`;
-    form.elements._next.value = new URL('thanks.html', location.href).href;
-
-    // The thanks page shows these. Kept in this browser tab only.
-    try { sessionStorage.setItem('kern-request', JSON.stringify({ id, email, total: money(q.total) })); } catch { /* private mode */ }
+    const data = new FormData();
+    data.append('fi-sender-fullName', name);
+    data.append('fi-sender-email', email);
+    data.append('fi-text-request', id);
+    data.append('fi-text-order-total', `${money(q.total)} + shipping & tax`);
+    data.append('fi-text-shape', q.shape);
+    data.append('fi-text-size', q.size);
+    data.append('fi-text-quantity', String(q.qty));
+    data.append('fi-text-finish', q.finish);
+    data.append('fi-text-pre-mask', q.premask ? `Yes — ${money(q.premaskTotal)} (${money(q.each)} each)` : 'No');
+    data.append('fi-text-notes', form.elements.Notes.value.trim() || '—');
+    data.append('fi-text-agreement', 'Agreed to the Custom order agreement');
+    data.append('fi-file-art', file, file.name);
 
     const button = $('[data-submit]');
     button.disabled = true;
     button.textContent = 'Sending…';
-    // The form now posts to the form service, which emails the shop.
-  });
-
-  // Coming back with the browser's Back button
-  addEventListener('pageshow', () => {
-    const button = $('[data-submit]');
-    button.disabled = false;
-    button.textContent = 'Submit for approval';
-    if (fileInput.files[0] && !file) setFile(fileInput.files[0]);
+    try {
+      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 90000));
+      const result = await Promise.race([new window.Forminit().submit(cfg.formId, data), timeout]);
+      if (result?.error) throw new Error(result.error.message || 'error');
+      try { sessionStorage.setItem('kern-request', JSON.stringify({ id, email, total: money(q.total) })); } catch { /* private mode */ }
+      location.href = 'thanks.html';
+    } catch (err) {
+      console.error(err);
+      setError(ERR_NETWORK);
+      button.disabled = false;
+      button.textContent = 'Submit for approval';
+    }
   });
 
   render();
