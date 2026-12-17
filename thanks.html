@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sent for review — KERN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kern.css">
+<script src="assets/config.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#" data-store-link aria-label="KERN shop">KERN</a>
+    <a class="back-link" href="#" data-store-link>← Back to the shop</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="done" aria-labelledby="done-title">
+    <div>
+      <span class="chip" data-chip>Waiting for approval</span>
+      <h1 id="done-title">Sent for review.</h1>
+      <p data-body>We'll look over your art and order within [X] business days. Once it's approved, we'll email you a secure payment link for your order total plus shipping and tax. You won't be charged until then.</p>
+      <ol>
+        <li>We review and approve your order.</li>
+        <li>You pay with the link we email you.</li>
+        <li>We print, cut and ship within 1.5–2 weeks of payment.</li>
+      </ol>
+      <a class="btn" href="index.html">Start another request</a>
+    </div>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#0A0A0A"/><ellipse cx="36" cy="40" rx="6" ry="10" fill="#E4FF3A"/><ellipse cx="64" cy="40" rx="6" ry="10" fill="#E4FF3A"/><path d="M26 60 Q50 84 74 60" fill="none" stroke="#E4FF3A" stroke-width="7" stroke-linecap="round"/></svg>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="wordmark" href="#" data-store-link aria-label="KERN shop">KERN</a>
+    <p>© <span data-year>2026</span> KERN. Made in Indianapolis.</p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('[data-store-link]').forEach((a) => { a.href = window.KERN.storeUrl; });
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+  try {
+    const r = JSON.parse(sessionStorage.getItem('kern-request') || 'null');
+    if (r) {
+      document.querySelector('[data-chip]').textContent = `Request ${r.id} · Waiting for approval`;
+      const p = document.querySelector('[data-body]');
+      p.textContent = `We'll look over your art and order within [X] business days. Once it's approved, we'll email a secure payment link to ${r.email} for ${r.total} plus shipping and tax. You won't be charged until then.`;
+    }
+  } catch {}
+</script>
+</body>
+</html>

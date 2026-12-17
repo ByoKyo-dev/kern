@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom stickers — KERN</title>
+<meta name="description" content="Send your art and get custom die-cut, kiss-cut or circle stickers from KERN. Every order is reviewed before you pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kern.css">
+<script src="assets/config.js"></script>
+<script src="assets/order.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#" data-store-link aria-label="KERN shop">KERN</a>
+    <a class="back-link" href="#" data-store-link>← Back to the shop</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <h1 id="title">Your art.<br>Our vinyl.</h1>
+      <p>Send us a logo, a doodle or a full illustration. We cut it to shape and print it bold.</p>
+    </div>
+    <ol class="steps" aria-label="Steps">
+      <li data-step-pill="1">01 Upload art</li>
+      <li data-step-pill="2">02 Pick a shape</li>
+      <li data-step-pill="3">03 Print &amp; ship</li>
+    </ol>
+  </section>
+
+  <div class="flow" id="flow">
+    <form id="order" method="POST" enctype="multipart/form-data" novalidate>
+      <!-- Sent to the shop's email. Read by the form service, not shown. -->
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" value="New KERN custom request">
+      <input type="hidden" name="_next" value="">
+      <input type="hidden" name="Request" value="">
+      <input type="hidden" name="Pre-mask" value="">
+      <input type="hidden" name="Order total" value="">
+      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <fieldset class="panel" data-panel="1">
+        <div class="panel-head"><span aria-hidden="true">01</span><h2 tabindex="-1">Upload art</h2></div>
+        <p class="lead">Vector or a high-res PNG. We'll prep the file for print.</p>
+        <label class="drop" data-drop>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+          <strong>Drop your art or tap to upload</strong>
+          <small>AI, SVG, PDF, PNG or JPG · transparent background for die-cut · up to 10 MB</small>
+          <input type="file" name="Art" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.ai,.svg,.pdf">
+        </label>
+        <div class="file" data-file hidden>
+          <img data-file-thumb alt="Your uploaded art" hidden>
+          <span class="badge" data-file-badge hidden>FILE</span>
+          <span class="file-info"><b data-file-name></b><span data-file-size></span></span>
+          <button type="button" data-action="remove">Remove</button>
+        </div>
+        <label class="field">
+          <span class="label">Notes (optional)</span>
+          <textarea class="input" name="Notes" rows="3" maxlength="1000" placeholder="Colors to match, where the cut line goes, deadline…"></textarea>
+        </label>
+        <p class="error" role="alert" data-error hidden></p>
+        <div class="btn-row"><button type="button" class="btn btn-primary" data-action="next">Next: pick a shape →</button></div>
+      </fieldset>
+
+      <fieldset class="panel" data-panel="2" hidden>
+        <div class="panel-head"><span aria-hidden="true">02</span><h2 tabindex="-1">Pick a shape</h2></div>
+        <div class="shapes" role="radiogroup" aria-label="Shape">
+          <label class="choice shape"><input type="radio" name="Shape" value="Die-cut" checked><span><b>Die-cut</b><small>Cut to the outline of your art</small></span></label>
+          <label class="choice shape"><input type="radio" name="Shape" value="Kiss-cut"><span><b>Kiss-cut</b><small>Peels from a square backing</small></span></label>
+          <label class="choice shape"><input type="radio" name="Shape" value="Circle"><span><b>Circle</b><small>A clean round sticker</small></span></label>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="size-label">
+          <span class="label" id="size-label">Size</span>
+          <div class="pills">
+            <label class="choice pill"><input type="radio" name="Size" value="2 in"><span>2 in</span></label>
+            <label class="choice pill"><input type="radio" name="Size" value="3 in" checked><span>3 in</span></label>
+            <label class="choice pill"><input type="radio" name="Size" value="4 in"><span>4 in</span></label>
+          </div>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="qty-label">
+          <span class="label" id="qty-label">Quantity</span>
+          <div class="pills">
+            <label class="choice pill"><input type="radio" name="Quantity" value="20"><span>20</span></label>
+            <label class="choice pill"><input type="radio" name="Quantity" value="50"><span>50</span></label>
+            <label class="choice pill"><input type="radio" name="Quantity" value="100" checked><span>100</span></label>
+            <label class="choice pill"><input type="radio" name="Quantity" value="250"><span>250</span></label>
+            <label class="choice pill"><input type="radio" name="Quantity" value="500"><span>500</span></label>
+            <label class="choice pill"><input type="radio" name="Quantity" value="1000"><span>1,000</span></label>
+          </div>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="finish-label">
+          <span class="label" id="finish-label">Finish</span>
+          <div class="pills">
+            <label class="choice pill"><input type="radio" name="Finish" value="Gloss" checked><span>Gloss</span></label>
+            <label class="choice pill"><input type="radio" name="Finish" value="Matte"><span>Matte</span></label>
+          </div>
+        </div>
+        <label class="choice toggle" data-premask>
+          <input type="checkbox" id="premask">
+          <span>
+            <span class="tick" aria-hidden="true"></span>
+            <span class="toggle-text">
+              <b><span>Add pre-mask</span><span data-premask-each></span></b>
+              <small>Transfer tape over the front so the decal goes on in one clean piece. Best for lettering and designs with separate parts.</small>
+            </span>
+          </span>
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" data-action="back">Back</button>
+          <button type="button" class="btn btn-primary" data-action="next">Next: print &amp; ship →</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="panel" data-panel="3" hidden>
+        <div class="panel-head"><span aria-hidden="true">03</span><h2 tabindex="-1">We print &amp; ship</h2></div>
+        <p class="lead">Every custom order is reviewed by our team first. Once it's approved, we'll email you a secure payment link. After you pay, we print, cut and ship in 1.5–2 weeks.</p>
+        <dl class="review">
+          <div><dt class="label">Art</dt><dd data-review-art></dd></div>
+          <div><dt class="label">Sticker</dt><dd data-review-sticker></dd></div>
+          <div><dt class="label">Material</dt><dd>Premium Cast Vinyl + Premium Laminate</dd></div>
+          <div><dt class="label">Order total</dt><dd><span data-total></span> + shipping &amp; tax, due after approval</dd></div>
+        </dl>
+        <div class="two">
+          <label class="field"><span class="label">Name *</span><input class="input" type="text" name="name" autocomplete="name" maxlength="100" required></label>
+          <label class="field"><span class="label">Email *</span><input class="input" type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        </div>
+        <label class="agree">
+          <input type="checkbox" name="Agreement" value="Agreed to the Custom order agreement" required aria-describedby="agree-note">
+          <span>I agree to the <a href="agreement.html" target="_blank" rel="noopener">Custom order agreement</a>. *</span>
+        </label>
+        <p class="note" id="agree-note" data-agree-note>Check the box to agree before you continue.</p>
+        <p class="error" role="alert" data-error hidden></p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" data-action="back">Back</button>
+          <button type="submit" class="btn btn-primary" data-submit>Submit for approval</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <aside class="card" aria-labelledby="preview-title">
+      <h2 id="preview-title">Your stickers</h2>
+      <div class="stage" role="img" data-preview>
+        <div class="view view-die" data-view="Die-cut"><img alt=""></div>
+        <div class="view view-kiss" data-view="Kiss-cut" hidden><img alt=""></div>
+        <div class="view view-circle" data-view="Circle" hidden><img alt=""></div>
+        <span class="tag" data-preview-tag></span>
+      </div>
+      <p data-preview-note></p>
+      <dl class="summary">
+        <div><dt>Shape</dt><dd data-sum="Shape"></dd></div>
+        <div><dt>Size</dt><dd data-sum="Size"></dd></div>
+        <div><dt>Quantity</dt><dd data-sum="Quantity"></dd></div>
+        <div><dt>Finish</dt><dd data-sum="Finish"></dd></div>
+        <div data-sum-premask-row hidden><dt>Pre-mask</dt><dd data-sum-premask></dd></div>
+        <div><dt>File prep</dt><dd>Free</dd></div>
+      </dl>
+      <div class="total">
+        <div><span>Order total</span><output data-total></output></div>
+        <small>Due after approval. Shipping and tax are added when you pay.</small>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="wordmark" href="#" data-store-link aria-label="KERN shop">KERN</a>
+    <p>© <span data-year>2026</span> KERN. Made in Indianapolis.</p>
+  </div>
+</footer>
+</body>
+</html>

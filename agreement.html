@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom order agreement — KERN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kern.css">
+<script src="assets/config.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#" data-store-link aria-label="KERN shop">KERN</a>
+    <a class="back-link" href="index.html">← Back to custom order</a>
+  </div>
+</header>
+<main class="wrap legal">
+  <h1>Custom order agreement</h1>
+  <p>This agreement applies to custom sticker orders, in addition to the Terms of sale. Checking the agreement box on the custom order form means you accept it.</p>
+  <h2>1. Your artwork</h2>
+  <p>You confirm that you own, or have permission to use, all artwork, logos, text and trademarks you send us. You agree to cover any claims, costs or damages that arise if that's not true. We may refuse artwork that infringes others' rights or that we find hateful, explicit or unlawful.</p>
+  <h2>2. File prep</h2>
+  <p>We prepare your file for print (cut line, bleed, color conversion) at no charge. We print the art you send and don't redraw or design artwork, so check spelling, colors and layout before you submit: you're responsible for the content of your artwork. If we find a problem with your file, we'll contact you before printing.</p>
+  <h2>3. Production tolerances</h2>
+  <ul>
+    <li>Cut position may vary by up to [1/16 in] from the cut line shown on the site.</li>
+    <li>Printed colors may vary from screen colors and from earlier runs. Exact color matches (e.g. Pantone) are [available for an extra fee / not guaranteed].</li>
+    <li>Quantities may vary by up to [X]% over or under the amount ordered; you'll be billed only for what's delivered.</li>
+  </ul>
+  <h2>4. Price, payment &amp; turnaround</h2>
+  <p>Every custom order is reviewed and approved by KERN before you pay. Once it's approved, we email you a secure payment link for the full total plus shipping and tax; the link stays open for [7] days. Production starts once it's paid, and the turnaround time starts on that date and doesn't include shipping. If we can't approve an order (for example, artwork that won't print well or breaks section 1), we'll tell you why and you won't be charged.</p>
+  <h2>5. Cancellations &amp; changes</h2>
+  <p>You can cancel for a full refund any time before printing starts. Once printing has started, the order can't be cancelled or changed.</p>
+  <h2>6. Defects</h2>
+  <p>If the finished stickers don't match the artwork you sent because of our error, we'll reprint or refund them as described in Returns &amp; reprints. Tell us within [X] days of delivery.</p>
+  <h2>7. Files &amp; samples</h2>
+  <p>We keep your print files for [X] months for easy reorders, then delete them. We may photograph finished work for our portfolio or social media unless you opt out in your order notes.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="wordmark" href="#" data-store-link aria-label="KERN shop">KERN</a>
+    <p>© <span data-year>2026</span> KERN. Made in Indianapolis.</p>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll('[data-store-link]').forEach((a) => { a.href = window.KERN.storeUrl; });
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
