@@ -157,33 +157,36 @@
     if (!name) return setError('Add your name so we know who the order is for.');
     if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Add an email so we can send your order updates.');
     if (!form.elements.Agreement.checked) return setError('Please agree to the Custom order agreement.');
-    if (!cfg.formId || !window.Forminit) return setError('Custom orders aren’t open yet. Check back soon.');
+    if (!cfg.sheetUrl) return setError('Custom orders aren’t open yet. Check back soon.');
 
     const q = quote();
-    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    const id = 'R-' + Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => abc[b % abc.length]).join('');
-    const data = new FormData();
-    data.append('fi-sender-fullName', name);
-    data.append('fi-sender-email', email);
-    data.append('fi-text-request', id);
-    data.append('fi-text-order-total', `${money(q.total)} + shipping & tax`);
-    data.append('fi-text-shape', q.shape);
-    data.append('fi-text-size', q.size);
-    data.append('fi-text-quantity', String(q.qty));
-    data.append('fi-text-finish', q.finish);
-    data.append('fi-text-pre-mask', q.premask ? `Yes — ${money(q.premaskTotal)} (${money(q.each)} each)` : 'No');
-    data.append('fi-text-notes', form.elements.Notes.value.trim() || '—');
-    data.append('fi-text-agreement', 'Agreed to the Custom order agreement');
-    data.append('fi-file-art', file, file.name);
+    const art = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result).split(',')[1]);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    const payload = {
+      name, email,
+      notes: form.elements.Notes.value.trim(),
+      shape: q.shape, size: q.size, qty: q.qty, finish: q.finish, premask: q.premask,
+      agree: true,
+      company: form.elements.company.value,
+      art: { name: file.name, type: file.type || (/\.ai$/i.test(file.name) ? 'application/postscript' : ''), data: art },
+    };
 
     const button = $('[data-submit]');
     button.disabled = true;
     button.textContent = 'Sending…';
     try {
-      const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 90000));
-      const result = await Promise.race([new window.Forminit().submit(cfg.formId, data), timeout]);
-      if (result?.error) throw new Error(result.error.message || 'error');
-      try { sessionStorage.setItem('kern-request', JSON.stringify({ id, email, total: money(q.total) })); } catch { /* private mode */ }
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 90000);
+      // Sent as plain text so the browser doesn't need extra permission from Google.
+      const res = await fetch(cfg.sheetUrl, { method: 'POST', body: JSON.stringify(payload), signal: controller.signal });
+      clearTimeout(timer);
+      const out = await res.json();
+      if (!out.ok) { setError(out.error || ERR_NETWORK); button.disabled = false; button.textContent = 'Submit for approval'; return; }
+      try { sessionStorage.setItem('kern-request', JSON.stringify({ id: out.requestId, email, total: money(q.total) })); } catch { /* private mode */ }
       location.href = 'thanks.html';
     } catch (err) {
       console.error(err);

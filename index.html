@@ -10,7 +10,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..900&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/kern.css">
 <script src="assets/config.js"></script>
-<script src="https://forminit.com/sdk/v1/forminit.js" defer></script>
 <script src="assets/order.js" defer></script>
 </head>
 <body>
@@ -36,13 +35,14 @@
 
   <div class="flow" id="flow">
     <form id="order" novalidate>
+      <input type="text" name="company" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset class="panel" data-panel="1">
         <div class="panel-head"><span aria-hidden="true">01</span><h2 tabindex="-1">Upload art</h2></div>
         <p class="lead">Vector or a high-res PNG. We'll prep the file for print.</p>
         <label class="drop" data-drop>
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
           <strong>Drop your art or tap to upload</strong>
-          <small>AI, SVG, PDF, PNG or JPG · transparent background for die-cut · up to 25 MB</small>
+          <small>AI, SVG, PDF, PNG or JPG · transparent background for die-cut · up to 10 MB</small>
           <input type="file" name="Art" accept="image/png,image/jpeg,image/webp,image/svg+xml,application/pdf,.ai,.svg,.pdf">
         </label>
         <div class="file" data-file hidden>

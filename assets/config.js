@@ -1,8 +1,8 @@
 // KERN custom order site — settings. Edit these, nothing else needed.
 window.KERN = {
-  // Your Forminit form ID (from app.forminit.com — the form must be set to
-  // "Public"). Forminit emails you each request with a link to the art.
-  formId: '',
+  // Your Google Sheet's web app address (Deploy → Web app in Apps Script).
+  // It ends in /exec. See google-sheet/README.md.
+  sheetUrl: '',
 
   // The "Back to the shop" link.
   storeUrl: 'https://i4cx-hzg9vi-y3.myshopify.com',
@@ -18,5 +18,5 @@ window.KERN = {
   premask: { '2 in': 0.10, '3 in': 0.15, '4 in': 0.25 },
 
   // Biggest art file the form service accepts.
-  maxFileMB: 25,
+  maxFileMB: 10,
 };
