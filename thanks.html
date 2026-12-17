@@ -23,7 +23,7 @@
     <div>
       <span class="chip" data-chip>Waiting for approval</span>
       <h1 id="done-title">Sent for review.</h1>
-      <p data-body>We'll look over your art and order within [X] business days. Once it's approved, we'll email you a secure payment link for your order total plus shipping and tax. You won't be charged until then.</p>
+      <p data-body>We'll look over your art and order within 3–5 business days. Once it's approved, we'll email you a secure payment link for your order total plus shipping and tax. You won't be charged until then.</p>
       <ol>
         <li>We review and approve your order.</li>
         <li>You pay with the link we email you.</li>
@@ -48,7 +48,7 @@
     if (r) {
       document.querySelector('[data-chip]').textContent = `Request ${r.id} · Waiting for approval`;
       const p = document.querySelector('[data-body]');
-      p.textContent = `We'll look over your art and order within [X] business days. Once it's approved, we'll email a secure payment link to ${r.email} for ${r.total} plus shipping and tax. You won't be charged until then.`;
+      p.textContent = `We'll look over your art and order within 3–5 business days. Once it's approved, we'll email a secure payment link to ${r.email} for ${r.total} plus shipping and tax. You won't be charged until then.`;
     }
   } catch {}
 </script>
