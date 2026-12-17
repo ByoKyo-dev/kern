@@ -2,7 +2,7 @@
 window.KERN = {
   // Your Google Sheet's web app address (Deploy → Web app in Apps Script).
   // It ends in /exec. See google-sheet/README.md.
-  sheetUrl: '',
+  sheetUrl: 'https://script.google.com/macros/s/AKfycbxnwUHEDMTOot0hwfzR_rZkAMCHcWaXx77ZIoZlyHRtrn32EU4Vku0VGrkYfagKQQ_N/exec',
 
   // The "Back to the shop" link.
   storeUrl: 'https://i4cx-hzg9vi-y3.myshopify.com',
